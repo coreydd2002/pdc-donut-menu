@@ -1,0 +1,46 @@
+{
+  "stores": [
+    {
+      "id": "provo",
+      "name": "Provo",
+      "location": "Provo, Utah",
+      "currency": "USD",
+      "items": [
+        {"id": "glazed", "name": "Glazed", "price": 1.49, "calories": 240, "description": "Our original yeast-raised ring with a thin, crackly vanilla glaze.", "image": "glazed.png"},
+        {"id": "maple-bar", "name": "Maple Bar", "price": 2.29, "calories": 380, "description": "Long johns topped with real Vermont maple icing.", "image": "maple-bar.png"},
+        {"id": "boston-cream", "name": "Boston Cream", "price": 2.49, "calories": 330, "description": "Filled with vanilla custard and dipped in dark chocolate.", "image": "boston-cream.png"},
+        {"id": "chocolate-sprinkle", "name": "Chocolate Sprinkle", "price": 1.89, "calories": 290, "description": "Milk chocolate frosting under a handful of rainbow sprinkles.", "image": "chocolate-sprinkle.png"},
+        {"id": "strawberry-frosted", "name": "Strawberry Frosted", "price": 1.89, "calories": 280, "description": "Strawberry icing made with freeze-dried berries.", "image": "strawberry-frosted.png"},
+        {"id": "old-fashioned", "name": "Old Fashioned", "price": 1.79, "calories": 310, "description": "Buttermilk cake donut with cracked, golden edges.", "image": "old-fashioned.png"}
+      ]
+    },
+    {
+      "id": "kyoto",
+      "name": "Kyoto",
+      "location": "Kyoto, Japan",
+      "currency": "JPY",
+      "items": [
+        {"id": "glazed", "name": "Glazed", "price": 220, "calories": 240, "description": "The PDC original, made with Hokkaido milk.", "image": "glazed.png"},
+        {"id": "matcha", "name": "Matcha", "price": 320, "calories": 260, "description": "Uji matcha glaze with a white chocolate drizzle.", "image": "matcha.png"},
+        {"id": "black-sesame", "name": "Black Sesame", "price": 300, "calories": 270, "description": "Toasted sesame icing sprinkled with whole black sesame seeds.", "image": "black-sesame.png"},
+        {"id": "hojicha", "name": "Hojicha", "price": 300, "calories": 260, "description": "Roasted green tea icing with a cream drizzle.", "image": "hojicha.png"},
+        {"id": "yuzu", "name": "Yuzu", "price": 280, "calories": 250, "description": "Bright yuzu citrus glaze finished with candied zest.", "image": "yuzu.png"},
+        {"id": "sakura", "name": "Sakura", "price": 340, "calories": 250, "description": "Cherry blossom icing with sugar petals. Spring favorite.", "image": "sakura.png"}
+      ]
+    },
+    {
+      "id": "honolulu",
+      "name": "Honolulu",
+      "location": "Honolulu, Hawaii",
+      "currency": "USD",
+      "items": [
+        {"id": "glazed", "name": "Glazed", "price": 1.69, "calories": 240, "description": "The PDC original, glazed fresh every hour.", "image": "glazed.png"},
+        {"id": "ube", "name": "Ube", "price": 2.79, "calories": 300, "description": "Purple yam icing with white chocolate sprinkles.", "image": "ube.png"},
+        {"id": "chocolate-sprinkle", "name": "Chocolate Sprinkle", "price": 1.99, "calories": 290, "description": "Milk chocolate frosting under rainbow sprinkles.", "image": "chocolate-sprinkle.png"},
+        {"id": "boston-cream", "name": "Boston Cream", "price": 2.59, "calories": 330, "description": "Vanilla custard filling, dark chocolate top.", "image": "boston-cream.png"},
+        {"id": "strawberry-frosted", "name": "Strawberry Frosted", "price": 1.99, "calories": 280, "description": "Strawberry icing with candy sprinkles.", "image": "strawberry-frosted.png"},
+        {"id": "old-fashioned", "name": "Old Fashioned", "price": 1.89, "calories": 310, "description": "Buttermilk cake donut with crisp, golden edges.", "image": "old-fashioned.png"}
+      ]
+    }
+  ]
+}

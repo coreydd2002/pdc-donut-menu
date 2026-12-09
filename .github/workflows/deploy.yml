@@ -1,0 +1,72 @@
+name: Deploy PDC donut menu
+
+# Every push to main rebuilds the stack, uploads the web page and images, and reloads the menu data.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write     # lets GitHub sign in to AWS with OIDC (no stored keys)
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+  STACK_NAME: pdc-donut-menu
+  DEPLOY_ROLE_ARN: arn:aws:iam::124355676476:role/pdc-github-deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: aws-actions/setup-sam@v2
+        with:
+          use-installer: true
+
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Build and deploy the stack
+        run: |
+          sam build
+          sam deploy \
+            --stack-name "$STACK_NAME" \
+            --resolve-s3 \
+            --capabilities CAPABILITY_IAM \
+            --no-confirm-changeset \
+            --no-fail-on-empty-changeset
+
+      - name: Read stack outputs
+        id: out
+        run: |
+          get() { aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
+                  --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text; }
+          echo "site=$(get SiteUrl)"           >> "$GITHUB_OUTPUT"
+          echo "api=$(get ApiUrl)"             >> "$GITHUB_OUTPUT"
+          echo "bucket=$(get SiteBucketName)"  >> "$GITHUB_OUTPUT"
+          echo "dist=$(get DistributionId)"    >> "$GITHUB_OUTPUT"
+          echo "table=$(get TableName)"        >> "$GITHUB_OUTPUT"
+
+      - name: Upload web page and images
+        run: |
+          echo "window.PDC_CONFIG = { apiUrl: \"${{ steps.out.outputs.api }}\" };" > frontend/config.js
+          aws s3 sync frontend "s3://${{ steps.out.outputs.bucket }}" --delete
+
+      - name: Load menu data into DynamoDB
+        run: |
+          pip install --quiet boto3
+          python scripts/seed.py --table "${{ steps.out.outputs.table }}" --site-url "${{ steps.out.outputs.site }}"
+
+      - name: Refresh CloudFront
+        run: |
+          aws cloudfront create-invalidation --distribution-id "${{ steps.out.outputs.dist }}" --paths "/*" > /dev/null
+          echo "Live at: ${{ steps.out.outputs.site }}/index.html?store=provo"

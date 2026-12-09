@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paradise Donut Co. · Menu</title>
+<meta name="description" content="Today's donut menu at your Paradise Donut Company store.">
+<link rel="icon" href="images/glazed.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fff7ef; --paper:#ffffff; --choc:#3b2116; --muted:#7a6155; --line:#f0dfd2;
+    --berry:#d6336c; --berry-dark:#b0204f; --berry-soft:#fde3ec; --sprinkle:#ffd23f;
+    --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+    --body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--cream);color:var(--choc);font-family:var(--body);line-height:1.5}
+  a{color:var(--berry-dark)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  header{background:var(--choc);color:#fff;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;inset:auto 0 0 0;height:10px;
+    background:repeating-linear-gradient(90deg,var(--berry) 0 22px,var(--sprinkle) 22px 34px,#3bceac 34px 52px,#fff 52px 62px)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 26px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+  .brand img{width:46px;height:46px}
+  .brand b{white-space:nowrap;font-family:var(--display);font-size:1.5rem;font-weight:700;letter-spacing:.01em}
+  .brand small{display:block;font-size:.78rem;opacity:.75;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+  .stores{display:flex;flex-wrap:wrap;gap:8px}
+  .stores a{font-weight:700;font-size:.92rem;padding:7px 14px;border-radius:999px;color:#fff;text-decoration:none;
+    border:1.5px solid rgba(255,255,255,.35)}
+  .stores a:hover{border-color:#fff}
+  .stores a[aria-current="page"]{background:var(--berry);border-color:var(--berry)}
+
+  .hero{padding:40px 0 18px}
+  .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+  .hero p{margin:0;color:var(--muted);font-size:1.05rem}
+  .count{display:inline-block;margin-left:8px;font-size:.85rem;font-weight:700;color:var(--berry-dark);background:var(--berry-soft);padding:2px 10px;border-radius:999px;vertical-align:middle}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;padding:18px 0 56px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px 18px 20px;display:flex;flex-direction:column;
+    transition:transform .2s ease,box-shadow .2s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(59,33,22,.45)}
+  .card .img{background:radial-gradient(circle at 50% 55%,#fff3e6 0 55%,transparent 56%);aspect-ratio:1;display:grid;place-items:center}
+  .card img{width:88%;height:auto;transition:transform .35s ease}
+  .card:hover img{transform:rotate(-12deg) scale(1.03)}
+  .card h2{font-family:var(--display);font-weight:600;font-size:1.3rem;margin:10px 0 2px}
+  .card p{margin:0 0 14px;color:var(--muted);font-size:.93rem;flex:1}
+  .meta{display:flex;justify-content:space-between;align-items:baseline}
+  .price{font-family:var(--display);font-weight:700;font-size:1.35rem;color:var(--berry-dark);font-variant-numeric:tabular-nums}
+  .cal{font-size:.82rem;color:var(--muted);font-weight:600}
+
+  .skeleton .card{min-height:330px;background:linear-gradient(100deg,#fff 30%,#fbeee4 50%,#fff 70%);background-size:300% 100%;animation:shimmer 1.2s infinite linear}
+  @keyframes shimmer{to{background-position:-150% 0}}
+  .msg{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px;margin:18px 0 60px;max-width:560px}
+  .msg h2{font-family:var(--display);margin:0 0 6px}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padding:20px 0 30px}
+  @media (max-width:560px){.bar{flex-direction:column;align-items:flex-start;gap:12px}}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="?store=provo"><img src="images/glazed.png" alt=""><span><small>Paradise</small><b>Donut Co.</b></span></a>
+    <nav class="stores" id="stores" aria-label="Choose a store"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 id="title">Today's menu</h1>
+    <p id="subtitle">Loading your store…</p>
+  </section>
+  <section id="menu" class="grid skeleton" aria-live="polite">
+    <div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Paradise Donut Company · Prototype menu, served from Amazon S3, CloudFront, API Gateway, Lambda and DynamoDB.</div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  const API = (window.PDC_CONFIG && window.PDC_CONFIG.apiUrl || "").replace(/\/+$/, "");
+  const params = new URLSearchParams(location.search);
+  let current = (params.get("store") || "provo").toLowerCase();
+
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  function money(value, currency) {
+    try { return new Intl.NumberFormat(currency === "JPY" ? "ja-JP" : "en-US", { style: "currency", currency }).format(value); }
+    catch (e) { return String(value); }
+  }
+
+  async function getJSON(path) {
+    const res = await fetch(API + path);
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw Object.assign(new Error(body.message || res.statusText), { status: res.status });
+    return body;
+  }
+
+  function showError(title, text) {
+    const menu = $("menu");
+    menu.className = "";
+    menu.replaceChildren();
+    const box = el("div", "msg");
+    box.append(el("h2", null, title), el("p", null, text));
+    menu.append(box);
+  }
+
+  async function loadStores() {
+    try {
+      const { stores } = await getJSON("/stores");
+      const nav = $("stores");
+      nav.replaceChildren(...stores.map((s) => {
+        const a = el("a", null, s.name);
+        a.href = "?store=" + encodeURIComponent(s.id);
+        if (s.id === current) a.setAttribute("aria-current", "page");
+        a.addEventListener("click", (e) => { e.preventDefault(); select(s.id); });
+        return a;
+      }));
+    } catch (e) { console.error("Could not load stores", e); }
+  }
+
+  async function loadMenu() {
+    const menu = $("menu");
+    menu.className = "grid skeleton";
+    menu.replaceChildren(...Array.from({ length: 4 }, () => el("div", "card")));
+    try {
+      const { store, items } = await getJSON("/stores/" + encodeURIComponent(current) + "/items");
+      document.title = `${store.name} menu · Paradise Donut Co.`;
+      $("title").textContent = `${store.name} menu`;
+      $("subtitle").replaceChildren(document.createTextNode(store.location || ""), el("span", "count", `${items.length} donuts`));
+      menu.className = "grid";
+      menu.replaceChildren(...items.map((it) => {
+        const card = el("article", "card");
+        const imgWrap = el("div", "img");
+        const img = el("img");
+        img.src = it.imageUrl; img.alt = it.name; img.loading = "lazy"; img.width = 260; img.height = 260;
+        imgWrap.append(img);
+        const meta = el("div", "meta");
+        meta.append(el("span", "price", money(it.price, store.currency)), el("span", "cal", `${it.calories} cal`));
+        card.append(imgWrap, el("h2", null, it.name), el("p", null, it.description), meta);
+        return card;
+      }));
+    } catch (e) {
+      $("title").textContent = "Menu unavailable";
+      $("subtitle").textContent = "";
+      if (e.status === 404) showError("We couldn't find that store", "Pick one of our stores from the menu above.");
+      else showError("The menu didn't load", "Please refresh the page in a moment.");
+      console.error(e);
+    }
+  }
+
+  function select(id) {
+    current = id;
+    history.replaceState(null, "", "?store=" + encodeURIComponent(id));
+    document.querySelectorAll("#stores a").forEach((a) => {
+      if (a.getAttribute("href") === "?store=" + encodeURIComponent(id)) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    loadMenu();
+  }
+
+  loadStores();
+  loadMenu();
+})();
+</script>
+</body>
+</html>
