@@ -8,7 +8,7 @@
       "items": [
         {"id": "glazed", "name": "Glazed", "price": 1.49, "calories": 240, "description": "Our original yeast-raised ring with a thin, crackly vanilla glaze.", "image": "glazed.png"},
         {"id": "maple-bar", "name": "Maple Bar", "price": 2.29, "calories": 380, "description": "Long johns topped with real Vermont maple icing.", "image": "maple-bar.png"},
-        {"id": "boston-cream", "name": "Boston Cream", "price": 2.49, "calories": 330, "description": "Filled with vanilla custard and dipped in dark chocolate.", "image": "boston-cream.png"},
+        {"id": "boston-cream", "name": "Boston Cream", "price": 2.49, "calories": 380, "description": "Filled with vanilla custard and dipped in dark chocolate.", "image": "boston-cream.png"},
         {"id": "chocolate-sprinkle", "name": "Chocolate Sprinkle", "price": 1.89, "calories": 290, "description": "Milk chocolate frosting under a handful of rainbow sprinkles.", "image": "chocolate-sprinkle.png"},
         {"id": "strawberry-frosted", "name": "Strawberry Frosted", "price": 1.89, "calories": 280, "description": "Strawberry icing made with freeze-dried berries.", "image": "strawberry-frosted.png"},
         {"id": "old-fashioned", "name": "Old Fashioned", "price": 1.79, "calories": 310, "description": "Buttermilk cake donut with cracked, golden edges.", "image": "old-fashioned.png"}
